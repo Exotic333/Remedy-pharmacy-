@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Wellness | Premium Herbal Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: #fff;
+            background-color: #000;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #39ff14;
+            margin-right: 10px;
+            text-shadow: 0 0 10px #39ff14, 0 0 20px #39ff14;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #39ff14, #00ff80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: #39ff14;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #39ff14;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-outline {
+            border: 2px solid #39ff14;
+            color: #39ff14;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #39ff14;
+            color: #000;
+            box-shadow: 0 0 15px #39ff14;
+        }
+
+        .btn-filled {
+            background: #39ff14;
+            color: #000;
+            border: 2px solid #39ff14;
+        }
+
+        .btn-filled:hover {
+            background: #2bd40c;
+            box-shadow: 0 0 15px #39ff14;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #39ff14, #00ff80);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #ccc;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* Product Sections */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            font-size: 2.5rem;
+            color: #39ff14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #39ff14;
+            box-shadow: 0 10px 20px rgba(57, 255, 20, 0.2);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image i {
+            font-size: 4rem;
+            color: #39ff14;
+            z-index: 1;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .bulk-pricing {
+            background: rgba(57, 255, 20, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 3px solid #39ff14;
+        }
+
+        .bulk-pricing h4 {
+            color: #39ff14;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .bulk-tier {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #39ff14;
+        }
+
+        /* About Section */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #39ff14;
+        }
+
+        .about-content p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+        }
+
+        .about-image i {
+            font-size: 5rem;
+            color: #39ff14;
+        }
+
+        /* Contact Section */
+        .contact {
+            margin-bottom: 80px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #39ff14;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #39ff14;
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .contact-form {
+            background: rgba(30, 30, 30, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(57, 255, 20, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #39ff14;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: #39ff14;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(20, 20, 20, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #39ff14;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+        }
+
+        .modal h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #39ff14;
+        }
+
+        .modal p {
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Auth Modal Styles */
+        .auth-modal-content {
+            background: rgba(20, 20, 20, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #39ff14;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.3);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            color: #ccc;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            color: #39ff14;
+            border-bottom: 2px solid #39ff14;
+        }
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #39ff14;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Payment Modal */
+        .payment-modal-content {
+            background: rgba(20, 20, 20, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #39ff14;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+        }
+
+        .payment-details {
+            background: rgba(30, 30, 30, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid rgba(57, 255, 20, 0.3);
+        }
+
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+        }
+
+        .crypto-address {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            word-break: break-all;
+            font-family: monospace;
+            border: 1px solid rgba(57, 255, 20, 0.3);
+        }
+
+        .copy-btn {
+            background: #39ff14;
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .payment-instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(57, 255, 20, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #39ff14;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin: 20px 0;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav ul li {
+                margin: 10px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about, .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Age Verification Modal -->
+    <div id="ageModal" class="modal" style="display: flex;">
+        <div class="modal-content">
+            <h2>Age Verification Required</h2>
+            <p>You must be 21 years or older to enter this website.</p>
+            <div class="modal-buttons">
+                <button id="enterBtn" class="btn btn-filled">I am 21 or older</button>
+                <button id="exitBtn" class="btn btn-outline">Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="payment-modal-content">
+            <h2><i class="fas fa-coins"></i> Crypto Payment</h2>
+            <div class="payment-details">
+                <div class="payment-item">
+                    <span>Product:</span>
+                    <span id="paymentProductName">-</span>
+                </div>
+                <div class="payment-item">
+                    <span>Quantity:</span>
+                    <span id="paymentQuantity">1</span>
+                </div>
+                <div class="payment-item">
+                    <span>Unit Price:</span>
+                    <span id="paymentUnitPrice">-</span>
+                </div>
+                <div class="payment-item">
+                    <span>Subtotal:</span>
+                    <span id="paymentSubtotal">-</span>
+                </div>
+                <div class="payment-item">
+                    <span>Shipping:</span>
+                    <span>$10.00</span>
+                </div>
+                <div class="payment-item" style="font-weight: bold;">
+                    <span>Total:</span>
+                    <span id="paymentTotal">-</span>
+                </div>
+            </div>
+
+            <div class="payment-instructions">
+                <h4><i class="fas fa-info-circle"></i> Payment Instructions</h4>
+                <p>Send the exact amount to the following Ethereum address:</p>
+                <div class="crypto-address" id="cryptoAddress">
+                    0xB3748BC664258487bA30858c6d1A4445C7A73739
+                </div>
+                <button class="copy-btn" id="copyAddressBtn">
+                    <i class="fas fa-copy"></i> Copy Address
+                </button>
+            </div>
+
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <button id="confirmPaymentBtn" class="btn btn-filled">I've Sent Payment</button>
+                <button id="cancelPaymentBtn" class="btn btn-outline">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Signup Modal -->
+    <div id="authModal" class="modal">
+        <div class="auth-modal-content">
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="loginTab">Login</div>
+                <div class="auth-tab" id="signupTab">Sign Up</div>
+            </div>
+            
+            <div id="loginForm" class="auth-form">
+                <h2>Welcome Back</h2>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button id="loginBtn" class="btn btn-filled">Login</button>
+                <p id="loginMessage"></p>
+            </div>
+            
+            <div id="signupForm" class="auth-form" style="display: none;">
+                <h2>Create Account</h2>
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+                <button id="signupBtn" class="btn btn-filled">Sign Up</button>
+                <p id="signupMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="logo-text">Green Wellness</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <div id="userInfo" class="user-info">
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <span id="userName">User</span>
+                        <button id="logoutBtn" class="btn btn-outline">Logout</button>
+                    </div>
+                    <div id="authButtons">
+                        <button id="loginButton" class="btn btn-outline">Login</button>
+                        <button id="signupButton" class="btn btn-filled">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Premium Herbal Experience</h1>
+            <p>Discover the finest selection of herbal products, carefully curated for your wellness and enjoyment.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-filled">Shop Products</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="container">
+        <h2 class="section-title">Featured Products</h2>
+        
+        <div class="products">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-cannabis"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Premium Herbal Blend</h3>
+                    <p>High-quality herbal mixture with premium ingredients and careful curation.</p>
+                    
+                    <div class="bulk-pricing">
+                        <h4>Bulk Pricing:</h4>
+                        <div class="bulk-tier">
+                            <span>1+</span>
+                            <span>$36 each</span>
+                        </div>
+                        <div class="bulk-tier">
+                            <span>5+</span>
+                            <span>$35 each</span>
+                        </div>
+                        <div class="bulk-tier">
+                            <span>10+</span>
+                            <span>$34 each</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">From $36</span>
+                        <button class="btn btn-filled add-to-cart" 
+                                data-product="Premium Herbal Blend" 
+                                data-base-price="36"
+                                data-bulk-pricing='{"1":36, "5":35, "10":34}'>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Essential Oil Collection</h3>
+                    <p>Pure essential oils extracted from premium botanical sources.</p>
+                    
+                    <div class="bulk-pricing">
+                        <h4>Bulk Pricing:</h4>
+                        <div class="bulk-tier">
+                            <span>25+</span>
+                            <span>$16 each</span>
+                        </div>
+                        <div class="bulk-tier">
+                            <span>50+</span>
+                            <span>$15 each</span>
+                        </div>
+                        <div class="bulk-tier">
+                            <span>100+</span>
+                            <span>$14 each</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">From $14</span>
+                        <button class="btn btn-filled add-to-cart" 
+                                data-product="Essential Oil Collection" 
+                                data-base-price="16"
+                                data-bulk-pricing='{"25":16, "50":15, "100":14}'>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div class="product-info">
+                    <h3>Wellness Tinctures</h3>
+                    <p>Natural tinctures formulated for relaxation and wellness benefits.</p>
+                    
+                    <div class="bulk-pricing">
+                        <h4>Pricing:</h4>
+                        <div class="bulk-tier">
+                            <span>1 unit</span>
+                            <span>$35</span>
+                        </div>
+                        <div class="bulk-tier">
+                            <span>2 units</span>
+                            <span>$55 total</span>
+                        </div>
+                        <div class="bulk-tier">
+                            <span>10 units</span>
+                            <span>$185 total</span>
+                        </div>
+                    </div>
+                    
+                    <div class="product-price">
+                        <span class="price">From $35</span>
+                        <button class="btn btn-filled add-to-cart" 
+                                data-product="Wellness Tinctures" 
+                                data-base-price="35"
+                                data-bulk-pricing='{"1":35, "2":27.50, "10":18.50}'>
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <div class="about">
+            <div class="about-content">
+                <h2>Why Choose Green Wellness?</h2>
+                <p>At Green Wellness, we're committed to providing the highest quality herbal products with a focus on safety, education, and customer satisfaction.</p>
+                <p>Founded in 2018, our mission has always been to promote natural wellness while ensuring responsible consumption. We believe in the therapeutic benefits of botanical products and are dedicated to helping you find the right products for your needs.</p>
+                <p>Our team of experts carefully selects each product in our inventory, ensuring they meet our strict quality standards.</p>
+            </div>
+            <div class="about-image">
+                <i class="fas fa-seedling"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="container contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p>Have questions about our products or need assistance? Reach out to us!</p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>support@greenwellness.example</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4>Hours</h4>
+                        <p>Monday-Saturday: 10am-8pm<br>Sunday: 12pm-6pm</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-filled" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Green Wellness</h3>
+                    <p>Your trusted source for premium herbal products since 2018.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Green Wellness. For use only by adults 21 years of age or older.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Age Verification Modal
+        document.getElementById('enterBtn').addEventListener('click', function() {
+            document.getElementById('ageModal').style.display = 'none';
+        });
+
+        document.getElementById('exitBtn').addEventListener('click', function() {
+            window.location.href = 'https://www.google.com';
+        });
+
+        // ============ AUTHENTICATION SYSTEM ============
+        
+        // Check if user is logged in on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+        });
+
+        // Show/hide auth modal
+        document.getElementById('loginButton').addEventListener('click', function() {
+            document.getElementById('authModal').style.display = 'flex';
+            showLoginForm();
+        });
+
+        document.getElementById('signupButton').addEventListener('click', function() {
+            document.getElementById('authModal').style.display = 'flex';
+            showSignupForm();
+        });
+
+        // Tab switching
+        document.getElementById('loginTab').addEventListener('click', showLoginForm);
+        document.getElementById('signupTab').addEventListener('click', showSignupForm);
+
+        function showLoginForm() {
+            document.getElementById('loginTab').classList.add('active');
+            document.getElementById('signupTab').classList.remove('active');
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('signupForm').style.display = 'none';
+        }
+
+        function showSignupForm() {
+            document.getElementById('signupTab').classList.add('active');
+            document.getElementById('loginTab').classList.remove('active');
+            document.getElementById('signupForm').style.display = 'block';
+            document.getElementById('loginForm').style.display = 'none';
+        }
+
+        // Login functionality
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                document.getElementById('loginMessage').textContent = 'Please fill in all fields';
+                document.getElementById('loginMessage').style.color = '#ff3333';
+                return;
+            }
+            
+            // Simple login - in real app, you'd check against a database
+            const users = JSON.parse(localStorage.getItem('greenwellnessUsers') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Successful login
+                localStorage.setItem('greenwellnessCurrentUser', JSON.stringify(user));
+                document.getElementById('authModal').style.display = 'none';
+                updateUserInterface();
+                document.getElementById('loginMessage').textContent = '';
+                alert('Login successful! Welcome back, ' + user.name);
+            } else {
+                document.getElementById('loginMessage').textContent = 'Invalid email or password';
+                document.getElementById('loginMessage').style.color = '#ff3333';
+            }
+        });
+
+        // Signup functionality
+        document.getElementById('signupBtn').addEventListener('click', function() {
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            if (!name || !email || !password || !confirmPassword) {
+                document.getElementById('signupMessage').textContent = 'Please fill in all fields';
+                document.getElementById('signupMessage').style.color = '#ff3333';
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                document.getElementById('signupMessage').textContent = 'Passwords do not match';
+                document.getElementById('signupMessage').style.color = '#ff3333';
+                return;
+            }
+            
+            // Check if user already exists
+            const users = JSON.parse(localStorage.getItem('greenwellnessUsers') || '[]');
+            const existingUser = users.find(u => u.email === email);
+            
+            if (existingUser) {
+                document.getElementById('signupMessage').textContent = 'User with this email already exists';
+                document.getElementById('signupMessage').style.color = '#ff3333';
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('greenwellnessUsers', JSON.stringify(users));
+            localStorage.setItem('greenwellnessCurrentUser', JSON.stringify(newUser));
+            
+            document.getElementById('authModal').style.display = 'none';
+            updateUserInterface();
+            document.getElementById('signupMessage').textContent = '';
+            alert('Account created successfully! Welcome, ' + name);
+            
+            // Clear form
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+            document.getElementById('signupConfirmPassword').value = '';
+        });
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('greenwellnessCurrentUser');
+            updateUserInterface();
+            alert('Successfully logged out');
+        });
+
+        function updateUserInterface() {
+            const currentUser = JSON.parse(localStorage.getItem('greenwellnessCurrentUser') || 'null');
+            
+            if (currentUser) {
+                // User is logged in
+                document.getElementById('authButtons').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'flex';
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            } else {
+                // User is not logged in
+                document.getElementById('authButtons').style.display = 'flex';
+                document.getElementById('userInfo').style.display = 'none';
+            }
+        }
+
+        function checkLoginStatus() {
+            updateUserInterface();
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('authModal')) {
+                document.getElementById('authModal').style.display = 'none';
+            }
+            if (e.target === document.getElementById('paymentModal')) {
+                document.getElementById('paymentModal').style.display = 'none';
+            }
+        });
+
+        // ============ ADD TO CART SYSTEM ============
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.getAttribute('data-product');
+                const basePrice = parseFloat(this.getAttribute('data-base-price'));
+                
+                // Show payment modal directly
+                document.getElementById('paymentProductName').textContent = productName;
+                document.getElementById('paymentQuantity').textContent = '1';
+                document.getElementById('paymentUnitPrice').textContent = '$' + basePrice.toFixed(2);
+                document.getElementById('paymentSubtotal').textContent = '$' + basePrice.toFixed(2);
+                document.getElementById('paymentTotal').textContent = '$' + (basePrice + 10).toFixed(2);
+                
+                document.getElementById('paymentModal').style.display = 'flex';
+            });
+        });
+
+        // Copy address to clipboard
+        document.getElementById('copyAddressBtn').addEventListener('click', function() {
+            const address = document.getElementById('cryptoAddress').textContent;
+            navigator.clipboard.writeText(address).then(function() {
+                alert('Ethereum address copied to clipboard!');
+            });
+        });
+
+        // Confirm payment
+        document.getElementById('confirmPaymentBtn').addEventListener('click', function() {
+            const productName = document.getElementById('paymentProductName').textContent;
+            const quantity = document.getElementById('paymentQuantity').textContent;
+            const total = document.getElementById('paymentTotal').textContent;
+            
+            alert(`Thank you for your purchase!\n\nProduct: ${productName}\nQuantity: ${quantity}\nTotal: ${total}\n\nWe've received your payment confirmation.`);
+            
+            document.getElementById('paymentModal').style.display = 'none';
+        });
+
+        // Cancel payment
+        document.getElementById('cancelPaymentBtn').addEventListener('click', function() {
+            document.getElementById('paymentModal').style.display = 'none';
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
